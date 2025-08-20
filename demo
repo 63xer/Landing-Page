@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>index รวมทั้งหมด: แจ็คพอต • ผู้เล่นออนไลน์ • รายการถอน • เลื่อนลงไล่ระดับ</title>
+  <style>
+    :root{
+      --bg:#0b1020;--card:#141a2e;--soft:#1b2340;--text:#e9eefc;--muted:#a9b4d0;--accent:#4be2e9;--gold:#edc41d;--good:#2bdc65;--danger:#ff5c7a;
+      --radius:18px;--shadow:0 10px 30px rgba(0,0,0,.35)
+    }
+    *{box-sizing:border-box}html,body{height:100%}
+    body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto; background: radial-gradient(1200px 600px at 20% 0%,#101737,transparent), radial-gradient(800px 500px at 80% -10%,#0f1b42,transparent), var(--bg); color:var(--text)}
+    .wrap{max-width:720px;margin:40px auto;padding:0 16px}
+    h1{font-size:28px;margin:0 0 18px;text-align:center}
+    .stack{display:flex;flex-direction:column;gap:20px}
+
+    .card{background:linear-gradient(180deg,var(--card),var(--soft)); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; position:relative; overflow:hidden}
+    .card h2{margin:0 0 8px; font-size:20px; color:#fff}
+    .sub{color:var(--muted); font-size:13px}
+    .section-title{display:flex; align-items:center; justify-content:space-between; margin-bottom:8px}
+    .section-title.center{justify-content:center; gap:10px}
+    .badge{font-size:12px; color:var(--accent); border:1px solid rgba(75,226,233,.35); background:rgba(75,226,233,.08); padding:4px 8px; border-radius:999px}
+
+    /* ===== แจ็คพอต ===== */
+    .jackpot{display:flex; align-items:center; justify-content:center; gap:16px}
+    .jackpot .amount{font-size:44px; font-weight:800; letter-spacing:1px; color:var(--gold); text-shadow:0 0 20px rgba(237,196,29,.3)}
+    .jackpot .baht{font-size:20px; color:var(--gold)}
+    .ticker{display:flex; align-items:center; justify-content:center; gap:14px; margin-top:10px}
+    .clock{font-variant-numeric:tabular-nums; color:var(--muted)}
+    .chip{padding:6px 10px; border-radius:999px; background:rgba(75,226,233,.1); color:var(--accent); border:1px solid rgba(75,226,233,.35); font-size:12px}
+
+    /* ===== ผู้เล่นออนไลน์ ===== */
+    .online{display:flex; align-items:center; justify-content:center; gap:14px}
+    .dot{width:10px; height:10px; border-radius:50%; background:var(--good); box-shadow:0 0 12px var(--good),0 0 22px rgba(43,220,101,.6)}
+    .online .num{font-size:34px; font-weight:700}
+    .online .label{color:var(--muted)}
+
+    /* ===== รายการถอนล่าสุด (สไตล์ตามตัวอย่าง) ===== */
+    .list{display:flex;flex-direction:column; gap:10px; margin-top:10px}
+    .row{display:grid;grid-template-columns:auto 1fr auto; gap:14px; align-items:center;
+         background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.06);
+         padding:14px; border-radius:16px; min-height:86px}
+    .bank-badge{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#0b1020}
+    .meta{display:flex;flex-direction:column;gap:4px}
+    .name{font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+    .subline{font-size:12px;color:var(--muted)}
+    .amt{font-weight:800; font-size:22px; color:var(--good); text-shadow:0 0 14px rgba(43,220,101,.25)}
+    .status{justify-self:end; font-size:12px; padding:6px 12px; border-radius:999px;
+            border:1px solid rgba(43,220,101,.45); background:rgba(43,220,101,.08); color:var(--good)}
+    .live{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#ff6b6b;
+          background:rgba(255,0,0,.08); border:1px solid rgba(255,0,0,.35); padding:4px 10px; border-radius:999px}
+    .live-dot{width:8px;height:8px;border-radius:50%;background:#ff2d55;box-shadow:0 0 12px #ff2d55}
+
+    /* ===== ฝังหน้าเลื่อนลงไล่ระดับ (รีวิว) ===== */
+    iframe.embed{width:100%;height:420px;border:0;border-radius:12px;background:transparent;overflow:hidden;}
+    iframe.embed::-webkit-scrollbar{display:none}
+      /* ===== การ์ดรีวิวแบบตามตัวอย่าง ===== */
+    .reviews-list{display:flex;flex-direction:column;gap:16px;margin-top:8px}
+    .rv-item{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:16px;min-height:84px}
+    .rv-ava-wrap{position:relative;width:64px;height:64px;border-radius:999px;display:grid;place-items:center;}
+    .rv-ava-wrap::before{content:"";position:absolute;inset:-2px;border-radius:inherit;background:conic-gradient(#2bdc65,#4be2e9,#2bdc65);filter:blur(6px);opacity:.7}
+    .rv-ava{position:relative;width:60px;height:60px;border-radius:999px;object-fit:cover;border:2px solid rgba(75,226,233,.6)}
+    .rv-meta{display:flex;flex-direction:column;gap:6px}
+    .rv-name{color:var(--good);font-weight:800;font-size:18px}
+    .rv-stars{letter-spacing:2px}
+    .rv-text{color:var(--text)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>ตัวอย่างรวมสี่ฟีเจอร์</h1>
+
+    <div class="stack">
+      <!-- ===== 1) แจ็คพอตสะสม ===== -->
+      <section class="card" id="card-jackpot">
+        <div class="section-title center">
+          <h2>แจ็คพอตสะสม</h2>
+          <span class="badge">อัพเดตเรียลไทม์</span>
+        </div>
+        <div class="jackpot">
+          <div class="amount" id="jackpot-amount">0</div>
+          <div class="baht">฿</div>
+        </div>
+        <div class="ticker">
+          <div class="clock" id="clock">--:--:--</div>
+        </div>
+      </section>
+
+      <!-- ===== 2) ผู้เล่นออนไลน์ ===== -->
+      <section class="card" id="card-online">
+        <div class="section-title center">
+          <h2>ผู้เล่นออนไลน์</h2>
+          <span class="badge">สุ่มขึ้นลงทุก 2 วิ</span>
+        </div>
+        <div class="online">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="num" id="online-num">0</div>
+          <div class="label">คนกำลังใช้งาน</div>
+        </div>
+      </section>
+
+      <!-- ===== 3) รายการถอนล่าสุด ===== -->
+      <section class="card" id="card-withdraw">
+        <div class="section-title center">
+          <span class="live"><span class="live-dot"></span> LIVE</span>
+          <h2>💰 รายการถอนล่าสุด 💰</h2>
+          <span class="badge">เลื่อนลงไล่ระดับ</span>
+        </div>
+        <div class="list" id="withdraw-list"></div>
+      </section>
+
+      <!-- ===== 4) การ์ดรีวิวเลื่อนลงไล่ระดับ (ใช้ไฟล์ภายนอก) ===== -->
+      <section class="card" id="card-reviews">
+        <div class="section-title center">
+          <h2>⭐ รีวิวจากผู้เล่นจริง</h2>
+          <span class="badge">อัปเดตทุก 3 วิ</span>
+        </div>
+        <div id="reviews" class="reviews-list"></div>
+        <div class="sub">สไตล์ตามตัวอย่าง: อวาตาร์วงแหวนเรืองแสง • ชื่อสีเขียว • ดาว ⭐ • ข้อความรีวิว</div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const fmt = (n) => n.toLocaleString('th-TH')
+
+    // ===== 1) แจ็คพอต =====
+    const jackpotEl = document.getElementById('jackpot-amount')
+    const clockEl = document.getElementById('clock')
+    let jackpot = 1_250_000;
+    const incPerSecond = 37;
+    function tickJackpot(){
+      jackpot += incPerSecond
+      jackpotEl.textContent = fmt(jackpot)
+      const now = new Date()
+      clockEl.textContent = now.toLocaleString('th-TH', { hour12:false, hour:'2-digit', minute:'2-digit', second:'2-digit' })
+    }
+    tickJackpot()
+    setInterval(tickJackpot, 1000)
+
+    // ===== 2) ผู้เล่นออนไลน์ =====
+    const onlineEl = document.getElementById('online-num')
+    let online = 15000;
+    const minOnline = 14000, maxOnline = 16000
+    function stepOnline(){
+      const step = Math.floor((Math.random()*400)-200)
+      online = Math.min(maxOnline, Math.max(minOnline, online + step))
+      onlineEl.textContent = fmt(online)
+    }
+    stepOnline()
+    setInterval(stepOnline, 2000)
+
+    // ===== 3) รายการถอนล่าสุด (ดีไซน์ใหม่) =====
+    const withdrawList = document.getElementById('withdraw-list')
+    const names = ['เอิร์ธ','ไหม','น้ำหวาน','เมทัล','แจ็ค','บีที','ปิ่นโต','นวมินทร์','ไบรท์','แพร']
+    const banks = [
+      {code:'BBL',  color:'#7ab1ff'},
+      {code:'K-Bank', color:'#90e0a8'},
+      {code:'SCB',  color:'#b39ddb'},
+      {code:'KTB',  color:'#7fd3ff'},
+      {code:'GSB',  color:'#ffb3c7'},
+      {code:'BAY',  color:'#ffe08a'}
+    ];
+
+    function getShift(container){
+      const first = container.firstElementChild;
+      if(!first) return 76;
+      const rect = first.getBoundingClientRect();
+      const gap = parseFloat(getComputedStyle(container).rowGap || getComputedStyle(container).gap || 0);
+      return rect.height + gap;
+    }
+
+    function newWithdraw(){
+      const name = names[Math.floor(Math.random()*names.length)];
+      const amt = Math.floor(Math.random()*50000)+800;
+      const bank = banks[Math.floor(Math.random()*banks.length)];
+
+      const acc = `${Math.floor(Math.random()*900)+100}-XXX-${Math.floor(Math.random()*900)+100}`;
+      const timeStr = new Date().toLocaleString('th-TH-u-ca-buddhist', {
+        year:'numeric', month:'short', day:'2-digit',
+        hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false
+      });
+
+      const shift = getShift(withdrawList);
+      const oldItems = [...withdrawList.children];
+
+      const row = document.createElement('div');
+      row.className = 'row';
+      row.innerHTML = `
+        <div class="bank-badge" style="background:${bank.color}">${bank.code.replace(/-.*/, '')}</div>
+        <div class="meta">
+          <div class="name">${name}</div>
+          <div class="subline">${acc}</div>
+          <div class="subline">${timeStr}</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:end; gap:8px">
+          <div class="amt">${fmt(amt)} ฿</div>
+          <div class="status">✓ โอนสำเร็จ</div>
+        </div>
+      `;
+      // แทรกก่อน แล้วชดเชย transform เพื่อไม่ให้เลย์เอาต์กระโดด
+      withdrawList.prepend(row);
+      row.style.transform = `translateY(-${shift}px)`;
+      row.style.opacity = '0';
+      oldItems.forEach(el=>{ el.style.transform = `translateY(-${shift}px)`; });
+
+      const anims = [
+        row.animate(
+          [{transform:`translateY(-${shift}px)`,opacity:0},{transform:'translateY(0)',opacity:1}],
+          {duration:420,easing:'ease',fill:'forwards'}
+        ),
+        ...oldItems.map(el=>el.animate(
+          [{transform:`translateY(-${shift}px)`},{transform:'translateY(0)'}],
+          {duration:420,easing:'ease',fill:'forwards'}
+        ))
+      ];
+
+      Promise.all(anims.map(a=>a.finished)).then(()=>{
+        [row, ...oldItems].forEach(el=>{ el.style.transform=''; el.style.opacity=''; });
+        while(withdrawList.children.length>9){ withdrawList.lastElementChild.remove(); }
+      });
+    }
+    // เติมรายการเริ่มต้นแบบไม่อนิเมต ป้องกันเด้งตอนโหลด
+    (function seedWithdraw(){
+      for(let i=0;i<6;i++){
+        const tmpName = names[Math.floor(Math.random()*names.length)];
+        const tmpAmt  = Math.floor(Math.random()*50000)+800;
+        const tmpBank = banks[Math.floor(Math.random()*banks.length)];
+        const acc = `${Math.floor(Math.random()*900)+100}-XXX-${Math.floor(Math.random()*900)+100}`;
+        const timeStr = new Date().toLocaleString('th-TH-u-ca-buddhist', {year:'numeric', month:'short', day:'2-digit',hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false});
+        const row = document.createElement('div');
+        row.className='row';
+        row.innerHTML = `
+          <div class="bank-badge" style="background:${tmpBank.color}">${tmpBank.code.replace(/-.*/, '')}</div>
+          <div class="meta">
+            <div class="name">${tmpName}</div>
+            <div class="subline">${acc}</div>
+            <div class="subline">${timeStr}</div>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:end; gap:8px">
+            <div class="amt">${fmt(tmpAmt)} ฿</div>
+            <div class="status">✓ โอนสำเร็จ</div>
+          </div>`;
+        withdrawList.appendChild(row);
+      }
+    })();
+    setInterval(newWithdraw, 3000)
+    setInterval(newWithdraw, 3000)
+  </script>
+
+  <script>
+    // ===== รีวิวตามตัวอย่าง (อัปเดตทุก 3 วิ) =====
+    const rvRoot = document.getElementById('reviews');
+    const rvData = [
+      {name:'เจเปน', img:'https://i.ibb.co/0JmLTxh/av1.jpg', text:'ฝากนิดเดียว แตกเกือบหมื่น ไม่คิดว่าจะได้จริง! 😱'},
+      {name:'น้ำหวาน', img:'https://i.ibb.co/0FjGsf2/av2.jpg', text:'บวกรัวๆ ปั่นแป๊บเดียวบวกยับ! 🚀'},
+      {name:'โซ', img:'https://i.ibb.co/P4LwZcF/av3.jpg', text:'เล่นขำๆ ตอนกลางคืน ตื่นมาดูเงินเข้าเลย! 🌙'},
+      {name:'นุ่น', img:'https://i.ibb.co/99s1LhP/av4.jpg', text:'ทุนน้อยอะ ก็แตกลหลักหมื่นได้ 💰'},
+      {name:'ไอติม', img:'https://i.ibb.co/kqk7dxZ/av6.jpg', text:'แตกง่ายจริง ได้เป็นหมื่น ถอนจริงค่ะ ✅'},
+      {name:'พลอยใส', img:'https://i.ibb.co/gmMFjH8/av7.jpg', text:'ฟรีสปินบ่อยมากค่ะ ไม่เคยได้น้อยเลย 💖'}
+    ];
+
+    function rvGetShift(container){
+      const first = container.firstElementChild; if(!first) return 0;
+      const styles = getComputedStyle(container); const gap = parseFloat(styles.rowGap||styles.gap||0)||0;
+      return first.offsetHeight + gap;
+    }
+
+    function rvMake(item){
+      const el = document.createElement('div'); el.className='rv-item';
+      el.innerHTML = `
+        <div class="rv-ava-wrap"><img class="rv-ava" src="${item.img}" alt="${item.name}"></div>
+        <div class="rv-meta">
+          <div class="rv-name">${item.name}</div>
+          <div class="rv-stars">★★★★★</div>
+          <div class="rv-text">${item.text}</div>
+        </div>`;
+      return el;
+    }
+
+    function rvAdd(){
+      const item = rvData[Math.floor(Math.random()*rvData.length)];
+      const shift = rvGetShift(rvRoot);
+      const oldItems = [...rvRoot.children];
+      const el = rvMake(item);
+      rvRoot.prepend(el);
+      el.style.transform = `translateY(-${shift}px)`;
+      el.style.opacity = '0';
+      oldItems.forEach(node=>{ node.style.transform = `translateY(-${shift}px)`; });
+      const anims = [
+        el.animate(
+          [{transform:`translateY(-${shift}px)`,opacity:0},{transform:'translateY(0)',opacity:1}],
+          {duration:420,easing:'ease',fill:'forwards'}
+        ),
+        ...oldItems.map(node=>node.animate(
+          [{transform:`translateY(-${shift}px)`},{transform:'translateY(0)'}],
+          {duration:420,easing:'ease',fill:'forwards'}
+        ))
+      ];
+      Promise.all(anims.map(a=>a.finished)).then(()=>{
+        [el,...oldItems].forEach(n=>{ n.style.transform=''; n.style.opacity=''; });
+        while(rvRoot.children.length>6) rvRoot.lastElementChild.remove();
+      });
+    }
+    function rvAddInit(){
+      const item = rvData[Math.floor(Math.random()*rvData.length)];
+      rvRoot.appendChild(rvMake(item));
+    }
+    for(let i=0;i<4;i++) rvAddInit();
+    setInterval(rvAdd,3000);
+    setInterval(rvAdd,3000);
+  </script>
+</body>
+</html>
